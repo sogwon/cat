@@ -1,41 +1,41 @@
-# 문댕과 친구들
+# 문댕과 친구들 (Moondaeng and Friends)
 
-고양이 타일을 맞추는 시간 제한 3매치 퍼즐 게임입니다. `index.html` 파일 하나로 되어 있고, 빌드 과정이나 설치할 의존성이 없습니다.
+A timed match-3 puzzle game where you match cat tiles. It is a single `index.html` file, with no build step and no dependencies to install. The game's interface is in Korean.
 
-배포 버전: https://sogwon.github.io/cat/
+Live version: https://sogwon.github.io/cat/
 
-## 게임 방법
+## How to Play
 
-- 8×8 보드에 6종류의 고양이가 놓입니다.
-- 이웃한 두 타일을 맞바꿔 같은 고양이를 가로나 세로로 3개 이상 나란히 맞추면 사라집니다.
-- 타일을 누른 채 밀거나, 두 타일을 차례로 눌러 바꿉니다.
-- 60초로 시작하고, 맞출 때마다 시간이 늘어납니다(최대 90초). 시간이 다 되면 끝납니다.
+- Six kinds of cats are placed on an 8×8 board.
+- Swap two adjacent tiles to line up three or more of the same cat in a row or column, and they disappear.
+- Swap by pressing a tile and dragging it, or by tapping two tiles one after the other.
+- You start with 60 seconds, and every match adds time (up to 90 seconds). The game ends when time runs out.
 
-## 규칙
+## Rules
 
-| 항목 | 내용 |
+| Item | Details |
 |---|---|
-| 점수 | 사라진 타일 수 × 10 × 콤보 단계 |
-| 콤보 | 한 번의 이동으로 연쇄가 이어질 때마다 단계가 오르고, 점수와 추가 시간이 커집니다 |
-| 줄무늬 타일 | 4개 이상을 한 번에 맞추면 생깁니다. 터질 때 가로 또는 세로 한 줄을 통째로 지웁니다 |
-| 힌트 | 5초 동안 움직이지 않으면 맞출 수 있는 타일이 흔들립니다 |
-| 섞기 | 더 맞출 곳이 없으면 보드를 자동으로 섞습니다 |
-| 별 | 1,000점, 3,000점, 6,000점에서 하나씩 받습니다 |
+| Score | Tiles cleared × 10 × combo level |
+| Combo | Each chain reaction from a single move raises the combo level, increasing both the score and the bonus time |
+| Striped tiles | Created by matching four or more at once. When cleared, they wipe out an entire row or column |
+| Hint | If you make no move for 5 seconds, tiles that can be matched wiggle |
+| Shuffle | When no moves are left, the board is shuffled automatically |
+| Stars | One star each at 1,000, 3,000, and 6,000 points |
 
-최고 점수와 소리 설정은 브라우저의 `localStorage`에 저장됩니다.
+The best score and the sound setting are stored in the browser's `localStorage`.
 
-## 실행
+## Running
 
-`index.html`을 브라우저에서 열면 됩니다. 로컬 서버로 띄우려면 다음과 같이 합니다.
+Open `index.html` in a browser. To serve it from a local server instead:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-그런 다음 `http://localhost:8000`에 접속합니다.
+Then open `http://localhost:8000`.
 
-글꼴(Jua, Gowun Dodum)은 Google Fonts에서 불러오므로, 오프라인에서는 기본 글꼴로 표시됩니다.
+The fonts (Jua, Gowun Dodum) are loaded from Google Fonts, so the page falls back to default fonts when offline.
 
-## 개발과 배포
+## Development and Deployment
 
-이 저장소는 다음 단계 개발을 위한 작업 사본입니다. 배포 버전은 [sogwon.github.io](https://github.com/sogwon/sogwon.github.io) 저장소의 `cat/index.html`이며, 배포할 때는 이 저장소의 `index.html`을 그 위치로 복사해 커밋합니다.
+This repository is the working copy for the next stage of development. The live version is `cat/index.html` in the [sogwon.github.io](https://github.com/sogwon/sogwon.github.io) repository; to deploy, copy this repository's `index.html` to that location and commit it.
