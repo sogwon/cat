@@ -6,6 +6,7 @@ Live version: https://sogwon.github.io/cat/
 
 ## How to Play
 
+- Log in first, or tap "게스트로 시작" to play as a guest. The game cannot be started without one of the two.
 - Six kinds of cats are placed on an 8×8 board.
 - Swap two adjacent tiles to line up three or more of the same cat in a row or column, and they disappear.
 - Swap by pressing a tile and dragging it, or by tapping two tiles one after the other.
@@ -22,7 +23,25 @@ Live version: https://sogwon.github.io/cat/
 | Shuffle | When no moves are left, the board is shuffled automatically |
 | Stars | One star each at 1,000, 3,000, and 6,000 points |
 
-The best score and the sound setting are stored in the browser's `localStorage`.
+The best score and the sound setting are stored in the browser's `localStorage`. The best score belongs to the browser, not to the logged-in account.
+
+## Login
+
+Players log in with Hive Axyl, either with a Username and Password (accounts are made in the "새 계정 만들기" form) or as a guest.
+
+The game has no server, so the browser calls the Hive Axyl auth API directly, using PKCE. The `AUTH` constant in `index.html` holds the API address, the App ID and the Client ID. The App ID and the Client ID are issued in the Hive Axyl Console and are not secrets; the Client Secret is never used here and must not be added to the page.
+
+`localStorage` also holds what login needs:
+
+| Key | Contents |
+|---|---|
+| `m3auth` | The current session: access token, refresh token, expiry and player ID. Removed on logout |
+| `m3dev` | The device key, one UUID per browser. Kept on logout |
+| `m3guest` | The guest player ID and guest token. Kept on logout, so the same guest account is used again |
+
+A guest account exists only through `m3guest`: once the browser's storage is cleared, that guest account cannot be reached again.
+
+An expired session is renewed with the refresh token when the page loads or when "시작하기" is pressed. If the refresh token is rejected, the player is asked to log in again.
 
 ## Running
 
@@ -34,7 +53,7 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-The fonts (Jua, Gowun Dodum) are loaded from Google Fonts, so the page falls back to default fonts when offline.
+The fonts (Jua, Gowun Dodum) are loaded from Google Fonts, so the page falls back to default fonts when offline. Logging in needs a network connection.
 
 ## Development and Deployment
 
