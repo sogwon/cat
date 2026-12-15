@@ -153,6 +153,9 @@ background:radial-gradient(circle at 50% 30%,#fff,#f3eefb);}
 @keyframes cb{0%{opacity:0;transform:translate(-50%,-30%) rotate(-8deg) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.25)}100%{opacity:0;transform:translate(-50%,-90%) rotate(-8deg) scale(1)}}
 .over{position:absolute;inset:0;border-radius:18px;background:rgba(255,250,240,.93);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
 .over[hidden]{display:none}
+.over{overflow:auto}
+.over>*{flex-shrink:0}
+#cont{font-size:22px;line-height:1.25;padding:8px 28px;max-width:100%}
 .over h2{margin:0;font:clamp(36px,9vw,52px)/1.05 Jua,sans-serif;color:#ff5c7a;-webkit-text-stroke:2.5px #111;paint-order:stroke fill;text-shadow:4px 4px 0 #111;transform:rotate(-4deg)}
 .over p{margin:0;color:var(--soft)}
 .stars{font-size:44px;letter-spacing:6px;color:#ddd2ee}
@@ -513,7 +516,7 @@ $('tcats').innerHTML=IMG.map((u,i)=>`<svg viewBox="0 0 100 100" style="animation
 /* 로그인·결제 — Hive Axyl JavaScript SDK. 서버가 없는 정적 페이지라 영수증 검증도 브라우저에서 한다. App ID·Client ID는 시크릿이 아니다. */
 const AUTH={appId:'pumila.game1.web.direct.1',clientId:'1b59918f-7ff6-45d2-0c84-3e00cd97'};
 // '이어서 하기' 상품. ns는 accountUuid용 네임스페이스라 한 번 정하면 바꾸지 않는다. sandbox는 결제를 테스트할 때만 true로 두고 배포 전에 false로 되돌린다.
-const PAY={sandbox:false,productId:'continue_30s',seconds:30,country:'KR',language:'ko',currency:'KRW',ns:'eaa3e2c8-1af6-49c0-872e-ceef123da520'};
+const PAY={sandbox:true,productId:'continue_30s',seconds:30,country:'KR',language:'ko',currency:'KRW',ns:'eaa3e2c8-1af6-49c0-872e-ceef123da520'};
 const PAY_API=PAY.sandbox?'https://sandbox-commerce-api.hiveaxyl.com':'https://commerce-api.hiveaxyl.com';
 const AUTH_MSG={
   missing_field:'요청 정보가 올바르지 않습니다.',missing_app_id:'요청 정보가 올바르지 않습니다.',invalid_parameter:'요청 정보가 올바르지 않습니다.',
